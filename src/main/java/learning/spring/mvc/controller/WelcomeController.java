@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
+@RequestMapping("/api1")
 public class WelcomeController {
 
 	@RequestMapping("/")
@@ -22,7 +23,7 @@ public class WelcomeController {
 	@RequestMapping("/admin")
 	public String admin() {
 		System.out.println("Welcome Controller.admin()");
-		return "redirect:/home";
+		return "redirect:/api1/home";
 	}
 }
 
