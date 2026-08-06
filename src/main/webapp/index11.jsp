@@ -4,7 +4,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>Welcome Page</title>
 </head>
 <body>
 	<h1>HELLO THIS IS MY SPRING MVC PROJECT......</h1>

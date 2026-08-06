@@ -12,6 +12,17 @@ public class WelcomeController {
 		System.out.println("Welcome Controller.hello()");
 		return "index11.jsp";
 	}
-
+	
+	@RequestMapping("/home")
+	public String home() {
+		System.out.println("Welcome Controller.home()");
+		return "home.jsp";
+	}
+	
+	@RequestMapping("/admin")
+	public String admin() {
+		System.out.println("Welcome Controller.admin()");
+		return "redirect:/home";
+	}
 }
 
