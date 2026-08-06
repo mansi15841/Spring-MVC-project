@@ -10,13 +10,13 @@ public class WelcomeController {
 	@RequestMapping("/")
 	public String hello() {
 		System.out.println("Welcome Controller.hello()");
-		return "index11.jsp";
+		return "index11";
 	}
 	
 	@RequestMapping("/home")
 	public String home() {
 		System.out.println("Welcome Controller.home()");
-		return "home.jsp";
+		return "home";
 	}
 	
 	@RequestMapping("/admin")
