@@ -72,8 +72,9 @@ public class UserController {
 //	}
 	
 	@PostMapping("/signup")
-	public String registerUserByModelAttribute(@ModelAttribute("user") User user) {
+	public String registerUserByModelAttribute(@ModelAttribute("user") User user, Model model) {
 		System.out.println(user);
-		return "admin";
+		model.addAttribute(user);
+		return "success";
 	}
 }
