@@ -8,6 +8,12 @@
 </head>
 <body>
 	<h1>This is the admin page.</h1>
-	<h2>Here you can log in the account.</h2>
+	<h2>you are successfully registered.</h2>
+	<h2> UserName: ${user.username }</h2>
+	<h2> Gender: ${user.gender }</h2>
+	<h2> Age: ${user.age }</h2>
+	<h2> Address: ${user.address }</h2>
+	<h2> Email: ${user.email }</h2>
+	
 </body>
 </html>

@@ -1,17 +1,26 @@
 package learning.spring.mvc.controller;
 
+import java.lang.ProcessBuilder.Redirect;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jdk.jfr.Registered;
 import learning.spring.mvc.model.User;
+import learning.spring.mvc.service.UserService;
 
 @Controller
 public class UserController {
+	
+	@Autowired
+	UserService userService;
 	
 	@GetMapping("/signup")
 	public String showSignupForm(Model model) {
@@ -20,61 +29,31 @@ public class UserController {
 		return "signup";
 	}
 	
-//	@PostMapping("/signup")
-//	public String registerUserByRequestParam(HttpServletRequest request) {
-//		
-//		String username = request.getParameter("username");
-//		String password = request.getParameter("password");
-//		String age = request.getParameter("age");
-//		String gender = request.getParameter("gender");
-//		String address = request.getParameter("address");
-//		String email = request.getParameter("email");
-//		
-//		User user = new User();
-//		user.setUsername(username);
-//		user.setPassword(password);
-//		user.setGender(gender);
-//		user.setEmail(email);
-//		user.setAge(Integer.parseInt(age));
-//		user.setAddress(address);
-//		System.out.println(user);
-//		
-//		System.out.println("Name is: "+username);
-//		System.out.println("password is: "+password);
-//		System.out.println("gender is: "+gender);
-//		System.out.println("age is: "+age);
-//		System.out.println("address is: "+address);
-//		System.out.println("email is: "+email);
-//		return "admin";
-//	}
+	@GetMapping("/login")
+	public String showLoginForm(Model model) {
+		
+		model.addAttribute("user",new User());
+		return "login";
+	}
 	
-//	@PostMapping("/signup")
-//	public String registerUserByRequestParam(@RequestParam("username") String username, @RequestParam("password") String password,
-//			@RequestParam("gender") String gender, @RequestParam("age") int age, @RequestParam("address") String address, 
-//			@RequestParam("email") String email) {
-//		
-//		User user = new User();
-//		user.setUsername(username);
-//		user.setPassword(password);
-//		user.setGender(gender);
-//		user.setEmail(email);
-//		user.setAge(age);
-//		user.setAddress(address);
-//		System.out.println(user);
-//		
-//		System.out.println("Name is: "+username);
-//		System.out.println("password is: "+password);
-//		System.out.println("gender is: "+gender);
-//		System.out.println("age is: "+age);
-//		System.out.println("address is: "+address);
-//		System.out.println("email is: "+email);
-//		return "admin";
-//	}
+	
+	@PostMapping("/login")
+	public String UserShowByRequestParam(@RequestParam("username") String username, @RequestParam("password") String password, Model model) {
+		
+		System.out.println("UserShowByRequestParam");
+		User user = userService.validateUser(username,password);
+		model.addAttribute("user",user);
+		if(user!=null) {
+			return "success";
+		}
+		return "error";
+	}
 	
 	@PostMapping("/signup")
-	public String registerUserByModelAttribute(@ModelAttribute("user") User user, Model model) {
+	public String registerUserByModelAttribute(@ModelAttribute("user") User user, RedirectAttributes redirectAttributes) {
+		userService.addUser(user);
 		System.out.println(user);
-		model.addAttribute(user);
-		return "success";
+		redirectAttributes.addFlashAttribute("success Message", "Registered Successfully!");
+		return "redirect:/login";
 	}
 }
