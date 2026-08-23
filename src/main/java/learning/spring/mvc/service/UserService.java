@@ -18,6 +18,7 @@ public class UserService {
 
 	public User validateUser(String username, String password) {
 		// TODO Auto-generated method stub
+		System.out.println("UserService.validateUser()");
 		for(User user: listOfUsers) {
 			if(user.getUsername().equals(username) && user.getPassword().equals(password)) {
 				return user;

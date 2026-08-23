@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -38,15 +39,17 @@ public class UserController {
 	
 	
 	@PostMapping("/login")
-	public String UserShowByRequestParam(@RequestParam("username") String username, @RequestParam("password") String password, Model model) {
+	@ResponseBody
+	public User loginUser(@RequestParam("username") String username, @RequestParam("password") String password, Model model) {
 		
 		System.out.println("UserShowByRequestParam");
-		User user = userService.validateUser(username,password);
-		model.addAttribute("user",user);
-		if(user!=null) {
-			return "success";
+		User validateuser = userService.validateUser(username,password);
+		System.out.println(validateuser);
+		model.addAttribute("user",validateuser);
+		if(validateuser!=null) {
+			return validateuser;
 		}
-		return "error";
+		return null;
 	}
 	
 	@PostMapping("/signup")
