@@ -1,12 +1,38 @@
 package learning.spring.mvc.model;
 
 public class User {
+	private int userId;
 	private String username;
 	private String password;
 	private String gender;
 	private int age;
 	private String address;
 	private String email;
+	
+	
+	
+	public User() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+	
+	public User(int userId, String username, String password, String gender, int age, String address, String email) {
+		super();
+		this.userId = userId;
+		this.username = username;
+		this.password = password;
+		this.gender = gender;
+		this.age = age;
+		this.address = address;
+		this.email = email;
+	}
+	
+	public int getUserId() {
+		return userId;
+	}
+	public void setUserId(int userId) {
+		this.userId = userId;
+	}
 	public String getUsername() {
 		return username;
 	}
@@ -45,9 +71,11 @@ public class User {
 	}
 	@Override
 	public String toString() {
-		return "User [username=" + username + ", password=" + password + ", gender=" + gender + ", age=" + age
-				+ ", address=" + address + ", email=" + email + "]";
+		return "User [userId=" + userId + ", username=" + username + ", password=" + password + ", gender=" + gender
+				+ ", age=" + age + ", address=" + address + ", email=" + email + "]";
 	}
+	
+	
 	
 	
 }

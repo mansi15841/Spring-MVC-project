@@ -1,19 +1,20 @@
 package learning.spring.mvc.controller;
 
-import java.lang.ProcessBuilder.Redirect;
 
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jdk.jfr.Registered;
+
 import learning.spring.mvc.model.User;
 import learning.spring.mvc.service.UserService;
 
@@ -56,7 +57,46 @@ public class UserController {
 	public String registerUserByModelAttribute(@ModelAttribute("user") User user, RedirectAttributes redirectAttributes) {
 		userService.addUser(user);
 		System.out.println(user);
-		redirectAttributes.addFlashAttribute("success Message", "Registered Successfully!");
-		return "redirect:/login";
+		return "signup";
+	}
+	
+	@GetMapping("/getUsers")
+	@ResponseBody
+	public List<User> getAllUsers(Model model) {
+		return userService.getAllUsers();
+	}
+	
+	@GetMapping("/users")
+	public String showUsers(Model model) {
+	    model.addAttribute("users", userService.getAllUsers());
+	    return "users";
+	}
+	
+	@GetMapping("/updateUser/{userId}")
+	public String showUpdateForm(@PathVariable("userId") int userId, Model model) {
+
+	    User user = userService.getUserById(userId);
+
+	    model.addAttribute("user", user);
+
+	    return "updatedUser";
+	}
+	
+	@PostMapping("/updateUser/{userId}")
+	@ResponseBody
+	public User updateUser(@PathVariable("userId") int userId, @ModelAttribute User updatedUser, Model model) {
+		User user = userService.updateUser(userId, updatedUser);
+		model.addAttribute("user", user);
+		return user;
+	}
+	
+	@PostMapping("/deleteUser/{userId}")
+	@ResponseBody
+	public String deleteUser(@PathVariable("userId") int userId) {
+	    boolean deleted = userService.deleteUser(userId);
+	    if (deleted) {
+	        return "User deleted successfully";
+	    }
+	    return "User not found";
 	}
 }
