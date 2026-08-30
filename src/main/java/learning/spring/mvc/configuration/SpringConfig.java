@@ -1,6 +1,5 @@
 package learning.spring.mvc.configuration;
 
-import java.sql.DriverManager;
 import java.util.Properties;
 
 import javax.sql.DataSource;
@@ -13,6 +12,7 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.springframework.orm.hibernate5.HibernateTemplate;
 import org.springframework.orm.hibernate5.HibernateTransactionManager;
 import org.springframework.orm.hibernate5.LocalSessionFactoryBean;
+import org.springframework.transaction.annotation.EnableTransactionManagement;
 import org.springframework.web.servlet.ViewResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -23,6 +23,7 @@ import org.springframework.web.servlet.view.JstlView;
 @EnableWebMvc
 @ComponentScan(basePackages = "learning.spring.mvc")
 @Configuration
+@EnableTransactionManagement
 public class SpringConfig implements WebMvcConfigurer {
 	
 	@Bean
@@ -36,6 +37,7 @@ public class SpringConfig implements WebMvcConfigurer {
 		return viewResolver;
 	}
 	
+	@Bean
 	public DataSource dataSource() {
 		DriverManagerDataSource dataSource = new DriverManagerDataSource();
 		dataSource.setDriverClassName("com.mysql.cj.jdbc.Driver");
@@ -45,10 +47,11 @@ public class SpringConfig implements WebMvcConfigurer {
 		return dataSource;		
 	}
 	
+	@Bean
 	public LocalSessionFactoryBean sessionFactory() {
 		LocalSessionFactoryBean sessionFactory = new LocalSessionFactoryBean();
 		sessionFactory.setDataSource(dataSource());
-		sessionFactory.setPackagesToScan("com.springweb.model");
+		sessionFactory.setPackagesToScan("learning.spring.mvc.model");
 		Properties hibernateProperties = new Properties();
 		hibernateProperties.put("hibernate.dialect", "org.hibernate.dialect.MySQL8Dialect");
 		hibernateProperties.put("hibernate.show_sql","true");
@@ -57,10 +60,12 @@ public class SpringConfig implements WebMvcConfigurer {
 		return sessionFactory;
 	}
 	
+	@Bean
 	public HibernateTemplate hibernateTemplate(SessionFactory sessionFactory) {
 		return new HibernateTemplate(sessionFactory);
 	}
 	
+	@Bean
 	public HibernateTransactionManager transactionManager(SessionFactory sessionFactory) {
 		return new HibernateTransactionManager(sessionFactory);
 	}

@@ -1,78 +1,72 @@
 package learning.spring.mvc.service;
 
-import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
+import javax.transaction.Transactional;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import learning.spring.mvc.dao.UserDAO;
 import learning.spring.mvc.model.User;
 
 @Service
 public class UserService {
-	List<User> listOfUsers = new ArrayList<>();
 	
-	private int userIdCounter = 0;
+	@Autowired
+	public UserDAO userDAO;
 	
+	@Transactional
 	public void addUser(User user) {
-		user.setUserId(++userIdCounter);
-		listOfUsers.add(user);
 		System.out.println("UserService.addUser()");
+		userDAO.addUser(user);
 	}
 	
 	public User getUserById(int userId) {
-	    for (User user : listOfUsers) {
-	        if (user.getUserId() == userId) {
-	            return user;
-	        }
-	    }
-	    return null;
+		System.out.println("UserService.getUserById()");
+	    return userDAO.getUserById(userId);
 	}
 	
 	public List<User> getAllUsers(){
 		System.out.println("UserService.getAllUsers()");
-		return listOfUsers;
+		return userDAO.getAllUsers();
 	}
 	
+	@Transactional
 	public User updateUser(int userId, User updatedUser) {
 		System.out.println("UserService.updateUser()");
-		for(User userList: listOfUsers) {
-			if(userList.getUserId()==userId) {
-				userList.setUsername(updatedUser.getUsername());
-				userList.setPassword(updatedUser.getPassword());
-				userList.setAge(updatedUser.getAge());
-				userList.setGender(updatedUser.getGender());
-				userList.setAddress(updatedUser.getAddress());
-				userList.setEmail(updatedUser.getEmail());
-				
-				System.out.println(userList);
-				return userList;
-			}
+		User existingUser = userDAO.getUserById(userId);
+		
+		if(existingUser!=null) {
+			existingUser.setUsername(updatedUser.getUsername());
+			existingUser.setPassword(updatedUser.getPassword());
+			existingUser.setGender(updatedUser.getGender());
+			existingUser.setAddress(updatedUser.getAddress());
+			existingUser.setAge(updatedUser.getAge());
+			existingUser.setEmail(updatedUser.getEmail());
+			
+			userDAO.updateUser(existingUser);
+			
+			return existingUser;
 		}
 		return null;
 	}
 	
+	@Transactional
 	public boolean deleteUser(int userId) {
 		System.out.println("UserService.deleteUser()");
-		Iterator<User> iterator = listOfUsers.iterator();
-		 while(iterator.hasNext()) {
-			 User user = iterator.next();
-			 if(user.getUserId() == userId) {	
-				 iterator.remove();
-				 return true;
-			 }
+		 User user = userDAO.getUserById(userId);
+		 
+		 if(user!=null) {
+			 userDAO.DeleteUser(user);
+			 return true;
 		 }
 		 return false;
 	}
 	public User validateUser(String username, String password) {
 		// TODO Auto-generated method stub
 		System.out.println("UserService.validateUser()");
-		for(User user: listOfUsers) {
-			if(user.getUsername().equals(username) && user.getPassword().equals(password)) {
-				return user;
-			}
-		}
-		return null;
+		return userDAO.validateUser(username, password);
 	}
 	
 }

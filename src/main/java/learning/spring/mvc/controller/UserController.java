@@ -54,18 +54,20 @@ public class UserController {
 	}
 	
 	@PostMapping("/signup")
-	public String registerUserByModelAttribute(@ModelAttribute("user") User user, RedirectAttributes redirectAttributes) {
+	public String registerUser(@ModelAttribute("user") User user, RedirectAttributes redirectAttributes) {
 		userService.addUser(user);
 		System.out.println(user);
 		return "signup";
 	}
 	
+//	to get json response
 	@GetMapping("/getUsers")
 	@ResponseBody
 	public List<User> getAllUsers(Model model) {
 		return userService.getAllUsers();
 	}
 	
+//	to get jsp response
 	@GetMapping("/users")
 	public String showUsers(Model model) {
 	    model.addAttribute("users", userService.getAllUsers());
