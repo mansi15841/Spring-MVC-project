@@ -1,7 +1,7 @@
 package learning.spring.mvc.service;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.springframework.stereotype.Service;
 
@@ -9,22 +9,24 @@ import learning.spring.mvc.model.User;
 
 @Service
 public class UserService {
-	List<User> listOfUsers = new ArrayList<>();
+	 
+	Map<Integer, User> allUsers = new HashMap<>();
 	
 	public void addUser(User user) {
-		listOfUsers.add(user);
+		allUsers.put(user.getId(), user);
 		System.out.println("UserService.addUser()");
 	}
 
-	public User validateUser(String username, String password) {
+	public User validateUser(int id) {
 		// TODO Auto-generated method stub
 		System.out.println("UserService.validateUser()");
-		for(User user: listOfUsers) {
-			if(user.getUsername().equals(username) && user.getPassword().equals(password)) {
-				return user;
-			}
-		}
-		return null;
+		
+		return allUsers.get(id);
+	}
+
+	public Map<Integer, User> getAllUsers() {
+		// TODO Auto-generated method stub
+		return allUsers;
 	}
 	
 }
